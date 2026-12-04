@@ -5,6 +5,10 @@
     "react-dom": "19.3.1"
   },
   "scripts": {
-    "test:reference": "node --test --test-reporter=tap tests/reference/*.test.mjs"
+    "test:reference": "node --test --test-reporter=tap tests/reference/*.test.mjs",
+    "prepare": "node prepare-help.mjs"
+  },
+  "devDependencies": {
+    "acorn": "8.15.0"
   }
 }
