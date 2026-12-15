@@ -1,18 +1,33 @@
 # Excalidraw
 
-Excalidraw runs inside its own desktop window. Use its main menu to open drawings from My files;
-use Files to upload `.excalidraw` files from a computer. Save writes to My files. The main menu has
-Save drawing, Save drawing as, and folder-selection actions. Existing files require confirmation,
-and version conflicts are reported without silently overwriting another copy.
-Only one account-file or folder choice can be active in a window. Other file
-actions cannot start until that choice finishes; cancelling leaves the destination
-unchanged. Closing the window invalidates a pending choice.
-The editor's main menu keeps canvas search, reset, background, theme and help.
-The standard image picker is replaced by **Insert image from My files**; upload
-computer files through Files first. A saved drawing is associated with its
-window so the desktop can restore it after signing in again.
+Choose the rectangle tool and drag on the canvas to draw a shape. Open the
+main menu and choose **Save drawing as…** to name it. Use the `.excalidraw`
+extension to keep shapes editable. **Export PNG…** makes a picture.
 
-Anon saves to the temporary workspace in this browser. Signed-in files sync to the account. Double-click a saved file in Files to continue editing it.
+Guests save to temporary files in the current browser tab. Download a copy
+from Files before leaving. Signed-in drawings sync through My files. Double-click
+a drawing in Files to reopen it. Use Files to upload drawings from a computer.
+The main menu also has folder selection and an image picker for your workspace.
+Existing files require confirmation, and conflicts are reported. A cancelled or
+invalid Save As leaves your previous destination in place.
+
+If a smaller window would clip a previously visible drawing, Sketch Board
+recenters it along the shrinking axis when it fits. Once you pan or zoom,
+resizing preserves your chosen view. Choose **Center drawing** in the main
+menu to bring the drawing back into view at the current zoom.
+
+## Browser checks for this revision
+
+In isolated guest sessions at 1366 × 810, both NVIDIA RTX PRO 6000 and
+SwiftShader passed drawing, cancelled replacement, filename correction,
+save, PNG export and reopening through Files. Both preserved the shape size
+beside Files and respected manual pan and zoom. These workflows work with
+software rendering. Signed-in, live deployment and physical touch checks
+for this revision remain open.
+
+The production build applies a hash-checked lifecycle patch to the pinned
+editor. It uses pagehide for the existing blur cleanup because Chromium
+blocks unload in this context.
 
 ![Editor after reopening a saved file from WebOS Files](docs/workspace.png)
 

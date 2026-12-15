@@ -241,6 +241,12 @@
       "sha256": "72b54e8e9b3c17c69f1dd5e40203bfaed62313bc611b86ecb8a1625a12562e51",
       "find": "return r.push(new URL(n,jn.ASSETS_FALLBACK_URL)),r",
       "replace": "return r"
+    },
+    {
+      "path": "node_modules/@excalidraw/excalidraw/dist/prod/index.js",
+      "sha256": "5d5b670cc0fa11978874ed55528d027b09202b6c6d0802bbce94c6eb287bb230",
+      "find": "Ae(window,\"unload\",this.onUnload,!1)",
+      "replace": "Ae(window,\"pagehide\",this.onUnload,!1)"
     }
   ]
 }
